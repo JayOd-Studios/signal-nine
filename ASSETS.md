@@ -14,6 +14,7 @@ WebP files in `app/src/assets/`; `npm run build` emits hashed copies under
 | `app/src/assets/signal-shelf.webp` | [A Table Lamp on the Wooden Table](https://www.pexels.com/photo/a-table-lamp-on-the-wooden-table-13413552) | stayhereforu |
 | `app/src/assets/signal-bench.webp` | [Artisan Woodworking Tools on a Workbench](https://www.pexels.com/photo/artisan-woodworking-tools-on-a-workbench-29537620) | G N |
 
-The dial detail is cropped to 5:4, and the in-the-wild images to 4:3. Signal
-Nine is fictional; the photographs are reference imagery. The 3D watch in the
-hero is built from CSS and has no photographic source.
+The design-section images are cropped by their frame in CSS; the in-the-wild
+images fill the desktop frames and crop to 4:3 on phones. Signal Nine is
+fictional; the photographs are reference imagery. The machined-brass watch in
+the hero is built from CSS and has no photographic source.

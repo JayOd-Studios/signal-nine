@@ -1,62 +1,104 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-
-import { Button } from "@/components/ui/button";
-import { NumberTicker } from "@/components/magicui/number-ticker";
+import SplitText from "@/components/SplitText";
+import CountUp from "@/components/CountUp";
+import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
+import { TextAnimate } from "@/components/ui/text-animate";
 import Watch from "./Watch.jsx";
 
+const LEDE =
+  "A machined brass dial, two hands, and nothing to check. Signal Nine keeps time quietly on your desk and asks nothing of you — no account, no app, no notifications.";
+
 export default function Hero() {
-  const heroRef = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 34]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const copyStyle = mounted && !reduceMotion ? { y: copyY, opacity: copyOpacity } : undefined;
-
   return (
-    <section className="hero" id="top" aria-labelledby="heroTitle" ref={heroRef}>
-      <div className="hero-grid" aria-hidden="true"></div>
+    <section className="hero" id="top" aria-labelledby="heroTitle">
       <div className="hero-inner">
-        <motion.div className="hero-copy" style={copyStyle}>
-          <p className="eyebrow">
-            <span className="live" aria-hidden="true"></span> The desk companion
+        <div className="hero-copy">
+          <p className="hero-kicker">
+            <span className="kicker-tick" aria-hidden="true" />
+            <span className="m-static">The desk companion</span>
+            <TextAnimate
+              as="span"
+              by="word"
+              animation="blurInUp"
+              duration={0.7}
+              delay={0.05}
+              startOnView={false}
+              once
+              className="m-live kicker-animate"
+            >
+              The desk companion
+            </TextAnimate>
           </p>
-          <h1 id="heroTitle">
-            <span className="hero-line"><span>Time,</span></span>{" "}
-            <span className="hero-line"><span>without</span></span>{" "}
-            <span className="hero-line"><span><em>a screen.</em></span></span>
-          </h1>
-          <p className="lede">
-            A machined brass dial, two hands, and nothing to check. Signal Nine keeps time quietly on your desk and asks nothing of you — no account, no app, no notifications.
-          </p>
+
+          <div id="heroTitle" className="hero-title">
+            <SplitText
+              text="Time, without a screen."
+              tag="h1"
+              splitType="lines"
+              delay={140}
+              duration={1.05}
+              ease="power3.out"
+              effect="rise"
+              mask
+              trigger="load"
+              staggerFrom="start"
+              textAlign="left"
+              className="hero-h1"
+            />
+          </div>
+
+          <div className="hero-lede-wrap m-live m-live-block">
+            <TextGenerateEffect words={LEDE} duration={0.5} stagger={0.045} className="lede-generate" />
+          </div>
+          <p className="hero-lede m-static">{LEDE}</p>
+
           <div className="cta-row">
-            <Button asChild className="solid h-auto rounded-full focus-visible:ring-0">
-              <a href="#order">Preorder — $180</a>
-            </Button>
-            <a className="quiet" href="#features">
-              See how it works <span aria-hidden="true">↓</span>
+            <a className="btn-ink" href="#order">
+              Preorder — <span className="num">$180</span>
+            </a>
+            <a className="quiet-link" href="#overview">
+              Read the idea
             </a>
           </div>
-          <dl className="hero-stats">
-            <div><dt>Battery</dt><dd><NumberTicker value={72} /> hours</dd></div>
-            <div><dt>Body</dt><dd><NumberTicker value={380} /> g brass</dd></div>
-            <div><dt>Sync</dt><dd>Silent, passive</dd></div>
-          </dl>
-        </motion.div>
 
-        <Watch heroRef={heroRef} />
+          <dl className="hero-stats">
+            <div>
+              <dt>Battery</dt>
+              <dd>
+                <span className="m-static num">72 hours</span>
+                <span className="m-live num" aria-label="72 hours">
+                  <CountUp to={72} from={0} duration={1.6} trigger="load" easing="easeOut" /> hours
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>Body</dt>
+              <dd>
+                <span className="m-static num">380 g</span>
+                <span className="m-live num" aria-label="380 g">
+                  <CountUp to={380} from={0} duration={1.6} trigger="load" easing="easeOut" /> g
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>Sync</dt>
+              <dd>Silent, passive</dd>
+            </div>
+          </dl>
+        </div>
+
+        <Watch />
       </div>
+
+      <a className="hero-scroll" href="#overview" aria-label="Scroll to the idea">
+        <span className="scroll-move" aria-hidden="true">
+          <span className="scroll-tick" />
+        </span>
+        <span className="scroll-label" aria-hidden="true">
+          Scroll
+        </span>
+      </a>
     </section>
   );
 }

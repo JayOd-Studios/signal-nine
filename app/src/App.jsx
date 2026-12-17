@@ -6,7 +6,6 @@ import { MotionConfig } from "motion/react";
 import { MotionContext, useMotionEnabled } from "./motion.jsx";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
-import PressMarquee from "./components/PressMarquee.jsx";
 import Overview from "./components/Overview.jsx";
 import Features from "./components/Features.jsx";
 import InTheWild from "./components/InTheWild.jsx";
@@ -47,7 +46,7 @@ export default function App() {
   useEffect(() => {
     setInLocalGallery(
       !window.location.hostname.endsWith(".github.io") &&
-      window.location.pathname.includes("/signal-nine/")
+        window.location.pathname.includes("/signal-nine/")
     );
   }, []);
 
@@ -81,7 +80,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <MotionContext.Provider value={motion}>
-        <a className="skip" href="#main">Skip to content</a>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         {inLocalGallery && (
           <a className="back-gallery" href="../index.html">
             <span aria-hidden="true">←</span> All samples
@@ -99,7 +100,6 @@ export default function App() {
         />
         <main id="main">
           <Hero />
-          <PressMarquee />
           <Overview />
           <Features />
           <InTheWild />

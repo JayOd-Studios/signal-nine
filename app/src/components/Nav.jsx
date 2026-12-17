@@ -1,10 +1,9 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-
 const links = [
-  ["overview", "Overview"],
-  ["features", "Design"],
+  ["overview", "The idea"],
+  ["design", "Design"],
+  ["wild", "In the wild"],
   ["specs", "Specs"],
   ["order", "Preorder"]
 ];
@@ -22,7 +21,7 @@ export default function Nav({
     <header className={`nav${scrolled ? " is-scrolled" : ""}`} id="nav">
       <div className="nav-row">
         <a className="logo" href="#top" aria-label="Signal Nine home" onClick={onCloseMenu}>
-          <span className="logo-dot" aria-hidden="true"></span>
+          <span className="logo-mark" aria-hidden="true" />
           <span>Signal Nine</span>
         </a>
 
@@ -37,6 +36,7 @@ export default function Nav({
               key={id}
               href={`#${id}`}
               className={activeSection === id ? "is-active" : ""}
+              aria-current={activeSection === id ? "true" : undefined}
               onClick={onCloseMenu}
             >
               {label}
@@ -44,28 +44,22 @@ export default function Nav({
           ))}
         </nav>
 
-        <Button
-          asChild
-          variant="outline"
-          className="pill h-auto rounded-full bg-transparent shadow-none focus-visible:ring-0"
-        >
-          <a href="#order" onClick={onCloseMenu}>Preorder — $180</a>
-        </Button>
+        <a className="nav-cta" href="#order" onClick={onCloseMenu}>
+          Preorder — $180
+        </a>
 
-        <Button
+        <button
           ref={menuBtnRef}
-          variant="ghost"
-          size="icon"
-          className="menu-btn h-auto w-auto rounded-full bg-transparent shadow-none focus-visible:ring-0"
+          className="menu-btn"
           id="menuBtn"
           type="button"
           aria-expanded={menuOpen}
           aria-controls="siteNav"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={onToggleMenu}
         >
-          <span className="bars" aria-hidden="true"></span>
-          <span className="sr">{menuOpen ? "Close menu" : "Open menu"}</span>
-        </Button>
+          <span className="bars" aria-hidden="true" />
+        </button>
       </div>
     </header>
   );

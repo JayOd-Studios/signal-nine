@@ -1,26 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useMotion } from "../motion.jsx";
+import { useEffect, useRef } from "react";
+
+const TICKS = Array.from({ length: 12 }, (_, index) => index);
 
 export default function ScrollRail() {
-  const motion = useMotion();
-  const [mounted, setMounted] = useState(false);
-  const railRef = useRef(null);
+  const fills = useRef([]);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!motion || !mounted) return;
     let ticking = false;
 
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      if (railRef.current) railRef.current.style.transform = `scaleY(${ratio.toFixed(4)})`;
       ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+
+      fills.current.forEach((node, index) => {
+        if (!node) return;
+        const fill = Math.min(1, Math.max(0, progress * TICKS.length - index));
+        node.style.transform = `scaleX(${fill.toFixed(3)})`;
+      });
     };
 
     const request = () => {
@@ -36,13 +35,19 @@ export default function ScrollRail() {
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };
-  }, [motion, mounted]);
-
-  if (!motion || !mounted) return null;
+  }, []);
 
   return (
-    <div className="time-rail" aria-hidden="true">
-      <span ref={railRef}></span>
+    <div className="side-ticks" aria-hidden="true">
+      {TICKS.map((index) => (
+        <span className="side-tick" key={index}>
+          <i
+            ref={(node) => {
+              fills.current[index] = node;
+            }}
+          />
+        </span>
+      ))}
     </div>
   );
 }

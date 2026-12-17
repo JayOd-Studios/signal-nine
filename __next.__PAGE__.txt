@@ -3,26 +3,25 @@
 3:I[79520,["$2"],""]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-a:"/signal-nine/_next/static/chunks/299qg36b3hzdv.js"
-b:"/signal-nine/_next/static/chunks/0f3ua5m-k_oqi.js"
-c:"/signal-nine/_next/static/chunks/2rxdarr7tnuv5.js"
-d:I[52855,["$2","$a","$b","$c"],"default"]
-e:I[97367,["$2"],"OutletBoundary"]
-f:"$Sreact.suspense"
-12:"ViewportBoundary"
-13:I[97367,["$2"],"$12"]
-14:"MetadataBoundary"
-15:I[97367,["$2"],"$14"]
-16:I[27201,["$2"],"IconMark"]
-:HL["/signal-nine/_next/static/chunks/3e2xa4e_vnp3b.css","style"]
-6:"Signal Nine needs JavaScript for the live watch and preorder form."
+a:"/signal-nine/_next/static/chunks/3438fqxki6-r-.js"
+b:"/signal-nine/_next/static/chunks/12gazrmgz85ba.js"
+c:I[52855,["$2","$a","$b"],"default"]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+15:I[27201,["$2"],"IconMark"]
+:HL["/signal-nine/_next/static/chunks/08pw4dj-2z6xg.css","style"]
+6:[["$","style",null,{"dangerouslySetInnerHTML":{"__html":".split-parent,.invisible{visibility:visible!important}.m-live{display:none!important}"}}],"Signal Nine needs JavaScript for the live watch and preorder form."]
 8:X
-9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{}],[["$","script","script-0",{"src":"/signal-nine/_next/static/chunks/299qg36b3hzdv.js","async":true}],["$","script","script-1",{"src":"/signal-nine/_next/static/chunks/0f3ua5m-k_oqi.js","async":true}],["$","script","script-2",{"src":"/signal-nine/_next/static/chunks/2rxdarr7tnuv5.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$8"}}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/signal-nine/_next/static/chunks/3e2xa4e_vnp3b.css","precedence":"next"}],["$","script","script-0",{"src":"/signal-nine/_next/static/chunks/11o_egfsjtzuz.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L3",null,{"id":"signal-nine-motion","strategy":"beforeInteractive","children":"if (!window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches && \"IntersectionObserver\" in window) { document.documentElement.classList.add(\"has-motion\"); }"}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","noscript",null,{"children":"Signal Nine needs JavaScript for the live watch and preorder form."}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#08090a"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Signal Nine — time, without a screen"}],["$","meta","1",{"name":"description","content":"A sample product launch page for a screenless desk clock: scroll story, specs and preorder. Fictional hardware, built as a portfolio template by JayOd Studios."}],["$","link","2",{"rel":"icon","href":"/signal-nine/icon.svg?icon.1y80afip5d2t-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L16","3",{}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$8"}},"u":"$@18","b":"4Ujndw7kc1zbCdm82qjiJ"}
-10:null
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Lc",null,{}],[["$","script","script-0",{"src":"/signal-nine/_next/static/chunks/3438fqxki6-r-.js","async":true}],["$","script","script-1",{"src":"/signal-nine/_next/static/chunks/12gazrmgz85ba.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/signal-nine/_next/static/chunks/08pw4dj-2z6xg.css","precedence":"next"}],["$","script","script-0",{"src":"/signal-nine/_next/static/chunks/11o_egfsjtzuz.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L3",null,{"id":"signal-nine-motion","strategy":"beforeInteractive","children":"if (!window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches && \"IntersectionObserver\" in window) { document.documentElement.classList.add(\"has-motion\"); }"}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","noscript",null,{"children":"$6"}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f3f0e8"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Signal Nine — time, without a screen"}],["$","meta","1",{"name":"description","content":"A sample product launch page for a screenless desk clock: scroll story, specs and preorder. Fictional hardware, built as a portfolio template by JayOd Studios."}],["$","link","2",{"rel":"icon","href":"/signal-nine/icon.svg?icon.1y80afip5d2t-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L15","3",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"lyZqUXOgjSz0eGA8MDf9T"}
+f:null
 8:300
-18:true
+17:true
 8:C
 7:"$undefined"
-17:"$undefined"
-11:"$undefined"
+16:"$undefined"
+10:"$undefined"
