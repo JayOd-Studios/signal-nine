@@ -1,6 +1,56 @@
 /* Signal Nine — sample launch page.
    Near-black, acid lime, one big display voice. No webfonts. */
 
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--shadcn-background);
+  --color-foreground: var(--shadcn-foreground);
+  --color-card: var(--shadcn-card);
+  --color-card-foreground: var(--shadcn-card-foreground);
+  --color-popover: var(--shadcn-popover);
+  --color-popover-foreground: var(--shadcn-popover-foreground);
+  --color-primary: var(--shadcn-primary);
+  --color-primary-foreground: var(--shadcn-primary-foreground);
+  --color-secondary: var(--shadcn-secondary);
+  --color-secondary-foreground: var(--shadcn-secondary-foreground);
+  --color-muted: var(--shadcn-muted);
+  --color-muted-foreground: var(--shadcn-muted-foreground);
+  --color-accent: var(--shadcn-accent);
+  --color-accent-foreground: var(--shadcn-accent-foreground);
+  --color-destructive: var(--shadcn-destructive);
+  --color-border: var(--shadcn-border);
+  --color-input: var(--shadcn-input);
+  --color-ring: var(--shadcn-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --shadcn-background: var(--bg);
+  --shadcn-foreground: var(--text);
+  --shadcn-card: var(--bg-2);
+  --shadcn-card-foreground: var(--text);
+  --shadcn-popover: var(--bg-2);
+  --shadcn-popover-foreground: var(--text);
+  --shadcn-primary: var(--lime);
+  --shadcn-primary-foreground: var(--lime-ink);
+  --shadcn-secondary: var(--bg-2);
+  --shadcn-secondary-foreground: var(--text);
+  --shadcn-muted: var(--bg-2);
+  --shadcn-muted-foreground: var(--muted);
+  --shadcn-accent: var(--bg-2);
+  --shadcn-accent-foreground: var(--text);
+  --shadcn-destructive: #ffb4a2;
+  --shadcn-border: var(--line);
+  --shadcn-input: var(--line);
+  --shadcn-ring: var(--lime);
+}
+
 :root {
   --bg: #08090a;
   --bg-2: #0e1012;
@@ -172,6 +222,19 @@ main { padding-top: 0; }
   transition: opacity 500ms ease;
 }
 .has-motion .hero::before { opacity: 1; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 28% 34%, rgba(200, 255, 77, 0.08), transparent 42%),
+    radial-gradient(circle at 72% 68%, rgba(180, 129, 48, 0.13), transparent 48%);
+  filter: blur(18px);
+  opacity: 0.8;
+}
+.has-motion .hero::after { animation: sn-aurora 18s ease-in-out infinite alternate; }
 .hero-inner {
   position: relative;
   z-index: 2;
@@ -201,6 +264,16 @@ main { padding-top: 0; }
   text-transform: none;
   letter-spacing: -0.035em;
   color: var(--lime);
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.hero-line > span {
+  display: block;
+  will-change: transform;
 }
 .lede {
   max-width: 46ch;
@@ -306,6 +379,14 @@ main { padding-top: 0; }
 }
 .watch-coord span + span { color: #5f676b; }
 
+.watch-scroll {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
 .watch-stage {
   position: relative;
   z-index: 3;
@@ -617,7 +698,7 @@ main { padding-top: 0; }
   font: 600 10.5px/1.4 var(--mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6e767b;
+  color: #8f979c;
 }
 
 .marquee { overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg-2); }
@@ -961,12 +1042,15 @@ main { padding-top: 0; }
 }
 .has-motion .will-reveal.is-in { opacity: 1; transform: none; }
 
-.has-motion .hero-copy > * { animation: sn-rise 800ms var(--ease-out) both; }
-.has-motion .hero-copy > *:nth-child(2) { animation-delay: 90ms; }
+.has-motion .hero-copy > *:not(h1) { animation: sn-rise 800ms var(--ease-out) both; }
 .has-motion .hero-copy > *:nth-child(3) { animation-delay: 170ms; }
 .has-motion .hero-copy > *:nth-child(4) { animation-delay: 250ms; }
 .has-motion .hero-copy > *:nth-child(5) { animation-delay: 330ms; }
+.has-motion .hero-line > span { animation: sn-line 900ms var(--ease-out) both; }
+.has-motion .hero-line:nth-child(2) > span { animation-delay: 90ms; }
+.has-motion .hero-line:nth-child(3) > span { animation-delay: 180ms; }
 .has-motion .hero-visual { animation: sn-visual-in 1100ms 160ms var(--ease-out) both; }
+.has-motion .nav nav.is-open { animation: sn-menu 220ms var(--ease-out); }
 .has-motion .watch-float { animation: sn-watch-float 8s ease-in-out infinite; }
 .has-motion .watch-shadow { animation: sn-watch-shadow 8s ease-in-out infinite; }
 .has-motion .watch-halo::before { animation: sn-orbit 60s linear infinite; }
@@ -998,6 +1082,18 @@ main { padding-top: 0; }
 
 @keyframes sn-rise {
   from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sn-line {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes sn-aurora {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.72; }
+  to { transform: translate3d(2%, 2%, 0) scale(1.08); opacity: 1; }
+}
+@keyframes sn-menu {
+  from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes sn-visual-in {
